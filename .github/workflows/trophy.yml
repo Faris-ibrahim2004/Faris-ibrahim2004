@@ -24,6 +24,11 @@ jobs:
           path: dist/trophy.svg
           token: ${{ secrets.PROFILE_STATS_TOKEN }}
 
+      - name: Check generated files
+        run: |
+          ls -lah dist
+          test -s dist/trophy.svg
+
       - name: Push trophy
         uses: crazy-max/ghaction-github-pages@v5
         with:
